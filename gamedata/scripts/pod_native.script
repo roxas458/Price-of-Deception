@@ -1,0 +1,24 @@
+-- Native actor info-portion adapter. Requires registration in game config.
+local flags = {
+    accept = "pod_quest_accepted",
+    found = "pod_notes_found",
+    truth = "pod_choice_truth",
+    conceal = "pod_choice_conceal"
+}
+function state(actor)
+    if actor:has_info(flags.truth) then return "complete", 1 end
+    if actor:has_info(flags.conceal) then return "complete", -1 end
+    if actor:has_info(flags.found) then return "return_to_contact", 0 end
+    if actor:has_info(flags.accept) then return "search", 0 end
+    return "arrival", 0
+end
+function advance(actor, event)
+    if not actor then return false end
+    local stage = state(actor)
+    local allowed = (stage == "arrival" and event == "accept")
+        or (stage == "search" and event == "found")
+        or (stage == "return_to_contact" and (event == "truth" or event == "conceal"))
+    if not allowed then return false end
+    actor:give_info_portion(flags[event])
+    return actor:has_info(flags[event])
+end
