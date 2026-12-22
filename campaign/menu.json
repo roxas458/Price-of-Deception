@@ -1,0 +1,27 @@
+{
+  "title": "S.T.A.L.K.E.R.: Цена обмана",
+  "subtitle": "Price of Deception",
+  "items": [
+    {
+      "id": "new_game",
+      "label": "Новая игра"
+    },
+    {
+      "id": "load_game",
+      "label": "Загрузить игру"
+    },
+    {
+      "id": "options",
+      "label": "Настройки"
+    },
+    {
+      "id": "credits",
+      "label": "Авторы"
+    },
+    {
+      "id": "exit",
+      "label": "Выход"
+    }
+  ],
+  "engine_binding": null
+}
