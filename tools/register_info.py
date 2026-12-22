@@ -17,9 +17,11 @@ def register(data):
         raise ValueError("Expected one explicit files entry; resolve includes manually")
     m = matches[0]
     value = m.group(2).rstrip()
-    if b'pod_info' in [x.strip().lower() for x in value.split(b',')]:
+    existing = [x.strip().lower() for x in value.split(b',')]
+    missing = [x for x in (b'pod_info', b'pod_campaign_info') if x not in existing]
+    if not missing:
         return data
-    replacement = m.group(1) + value + (b', ' if value else b'') + b'pod_info' + m.group(2)[len(value):] + m.group(3)
+    replacement = m.group(1) + value + (b', ' if value else b'') + b', '.join(missing) + m.group(2)[len(value):] + m.group(3)
     return data[:start+m.start()] + replacement + data[start+m.end():]
 
 def main():
@@ -38,7 +40,7 @@ def main():
         with backup.open("xb") as f:
             f.write(original)
         args.system_ltx.write_bytes(updated)
-        print("Registered pod_info; backup:", backup)
+        print("Registered campaign info files; backup:", backup)
 
 if __name__ == "__main__":
     main()
