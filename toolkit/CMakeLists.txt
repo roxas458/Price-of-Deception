@@ -1,0 +1,7 @@
+cmake_minimum_required(VERSION 3.20)
+project(PODToolkit LANGUAGES CXX)
+add_executable(pod-spawn src/main.cpp)
+target_compile_features(pod-spawn PRIVATE cxx_std_17)
+if(MSVC)
+    target_compile_options(pod-spawn PRIVATE /W4 /permissive-)
+endif()
