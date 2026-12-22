@@ -1,0 +1,32 @@
+{
+  "id": "price_of_deception",
+  "version": "0.1.0-dev",
+  "actor": "snag",
+  "start": {
+    "level": "zaton",
+    "location": "skadovsk",
+    "spawn_binding": null
+  },
+  "original_campaign": false,
+  "chapters": [
+    {
+      "id": "chapter_01",
+      "title": "Чужие обещания",
+      "quest": "pod_missing_notes",
+      "contact": "pod_contact"
+    }
+  ],
+  "characters": [
+    {
+      "id": "snag",
+      "name": "Коряга",
+      "role": "player"
+    },
+    {
+      "id": "pod_contact",
+      "name": "Заказчик",
+      "role": "quest_giver"
+    }
+  ],
+  "integration_status": "unbound"
+}
