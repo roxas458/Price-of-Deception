@@ -1,0 +1,30 @@
+name: POD Toolkit Windows
+on:
+  workflow_dispatch:
+permissions:
+  contents: read
+jobs:
+  build:
+    runs-on: windows-latest
+    strategy:
+      matrix:
+        config: [Debug, Release]
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with:
+          python-version: '3.12'
+      - run: python -m unittest discover -s tests -p "test_*.py"
+      - run: cmake -S toolkit -B build/toolkit -A x64 -DPOD_LINK_OPENXRAY=OFF
+      - run: cmake --build build/toolkit --config ${{ matrix.config }}
+      - name: Smoke test
+        shell: pwsh
+        run: |
+          [IO.File]::WriteAllBytes("$PWD/sample.spawn", [byte[]](0,0,0,0,0,0,0,0))
+          & "build/toolkit/${{ matrix.config }}/pod-spawn.exe" sample.spawn
+          if ($LASTEXITCODE -ne 0) { exit 1 }
+      - uses: actions/upload-artifact@v4
+        with:
+          name: pod-toolkit-windows-x64-${{ matrix.config }}
+          path: build/toolkit/${{ matrix.config }}/pod-spawn.exe
+          if-no-files-found: error
