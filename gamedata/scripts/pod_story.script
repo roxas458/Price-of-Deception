@@ -1,0 +1,24 @@
+-- Pure Lua story state; engine adapter pending.
+local M = {}
+local transitions = {
+    arrival = { accept = "search" },
+    search = { found = "return_to_contact" },
+    return_to_contact = { truth = "complete", conceal = "complete" }
+}
+function M.new()
+    return { stage = "arrival", trust = 0, choice = "" }
+end
+function M.advance(state, event)
+    local next_stage = transitions[state.stage] and transitions[state.stage][event]
+    if not next_stage then return false end
+    state.stage = next_stage
+    if event == "truth" then
+        state.trust = state.trust + 1
+        state.choice = event
+    elseif event == "conceal" then
+        state.trust = state.trust - 1
+        state.choice = event
+    end
+    return true
+end
+return M
