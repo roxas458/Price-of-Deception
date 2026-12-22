@@ -1,0 +1,7 @@
+<?xml version="1.0" encoding="windows-1251"?>
+<game_information_portions>
+    <info_portion id="pod_quest_accepted"/>
+    <info_portion id="pod_notes_found"/>
+    <info_portion id="pod_choice_truth"/>
+    <info_portion id="pod_choice_conceal"/>
+</game_information_portions>
