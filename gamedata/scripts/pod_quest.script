@@ -1,0 +1,22 @@
+-- Call from a registered dialogue action with the actor object.
+-- Requires pod_info registration and localized string table.
+function accept(actor)
+    if not actor or pod_native.state(actor) ~= "arrival" then return false end
+    local quest = CGameTask()
+    quest:set_id("pod_missing_notes")
+    quest:set_title("pod_task_title")
+    quest:set_description("pod_task_description")
+    quest:set_type(task.storyline)
+    -- Explicit completion is handled below; info conditions may be conjunctive.
+    actor:give_task(quest, 0, true)
+    return pod_native.advance(actor, "accept")
+end
+function found(actor)
+    return pod_native.advance(actor, "found")
+end
+function finish(actor, choice)
+    if choice ~= "truth" and choice ~= "conceal" then return false end
+    if not pod_native.advance(actor, choice) then return false end
+    actor:set_task_state(task.completed, "pod_missing_notes")
+    return true
+end
