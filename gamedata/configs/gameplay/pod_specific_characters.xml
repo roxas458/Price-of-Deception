@@ -1,0 +1,17 @@
+<?xml version="1.0" encoding="windows-1251"?>
+<xml>
+    <specific_character id="pod_snag" no_random="1">
+        <name>pod_name_snag</name>
+        <class>pod_snag</class>
+        <community>stalker</community>
+        <rank>0</rank>
+        <reputation>0</reputation>
+    </specific_character>
+    <specific_character id="pod_contact_specific" no_random="1">
+        <name>pod_name_contact</name>
+        <class>pod_contact</class>
+        <community>stalker</community>
+        <rank>0</rank>
+        <reputation>0</reputation>
+    </specific_character>
+</xml>
