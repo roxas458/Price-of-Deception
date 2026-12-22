@@ -1,0 +1,13 @@
+-- Entry points for a future verified actor binder hook.
+-- No global callbacks are replaced here.
+function on_actor_ready(actor)
+    if not actor then return false end
+    return pod_campaign.initialize(actor)
+end
+function campaign_active(actor)
+    return actor ~= nil and actor:has_info("pod_campaign_initialized")
+end
+function chapter(actor)
+    if not campaign_active(actor) then return nil end
+    return pod_campaign.current_chapter(actor)
+end
