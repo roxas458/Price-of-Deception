@@ -1,0 +1,7 @@
+*.log
+*.sav
+*.zip
+*.7z
+/build/
+/bin/
+/appdata/
