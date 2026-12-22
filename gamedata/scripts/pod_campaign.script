@@ -1,0 +1,12 @@
+-- Campaign bootstrap API. Call only from the verified new-game hook.
+-- No original callbacks are replaced by this module.
+function initialize(actor)
+    if not actor then return false end
+    if actor:has_info("pod_campaign_initialized") then return true end
+    actor:give_info_portion("pod_campaign_initialized")
+    return actor:has_info("pod_campaign_initialized")
+end
+function current_chapter(actor)
+    if not actor or not actor:has_info("pod_campaign_initialized") then return nil end
+    return "chapter_01"
+end
