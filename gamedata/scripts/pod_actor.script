@@ -1,0 +1,12 @@
+-- Server-side actor identity adapter; caller must supply verified actor entity.
+-- Use before client actor initialization, not on arbitrary NPCs.
+function apply_identity(server_actor, profile_id, display_name)
+    if not server_actor or type(profile_id) ~= "string" or profile_id == "" then
+        return false
+    end
+    if type(display_name) ~= "string" or display_name == "" then return false end
+    server_actor:set_profile_name(profile_id)
+    server_actor:set_character_name(display_name)
+    return server_actor:profile_name() == profile_id
+        and server_actor:character_name() == display_name
+end
