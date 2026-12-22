@@ -15,7 +15,7 @@ jobs:
         with:
           submodules: recursive
       - name: Configure native toolkit
-        run: cmake -S toolkit -B build/native -G "Visual Studio 17 2022" -A x64 -DPOD_LINK_OPENXRAY=ON
+        run: cmake -S toolkit -B build/native -A x64 -DPOD_LINK_OPENXRAY=ON
       - name: Compile native toolkit
         run: cmake --build build/native --config ${{ matrix.config }} --target pod-spawn
       - uses: actions/upload-artifact@v4
