@@ -1,0 +1,5 @@
+<?xml version="1.0" encoding="windows-1251"?>
+<xml>
+    <character id="pod_actor"><specific_character>pod_snag</specific_character></character>
+    <character id="pod_contact"><specific_character>pod_contact_specific</specific_character></character>
+</xml>
