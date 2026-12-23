@@ -23,7 +23,7 @@ jobs:
           call msvcbuild.bat || exit /b 1
           if not exist lua51.lib exit /b 1
       - name: Configure native toolkit
-        run: cmake -S toolkit -B build/native -A x64 -DPOD_LINK_OPENXRAY=ON -DXRAY_USE_LUAJIT=OFF "-DLUA_LIBRARY=$PWD/engine/OpenXRay/Externals/LuaJIT/src/lua51.lib" "-DLUA_INCLUDE_DIR=$PWD/engine/OpenXRay/Externals/LuaJIT/src"
+        run: cmake -S toolkit -B build/native -A x64 -DPOD_LINK_OPENXRAY=ON -DXRAY_USE_LUAJIT=OFF -DCMAKE_INSTALL_DATAROOTDIR=share "-DLUA_LIBRARY=$PWD/engine/OpenXRay/Externals/LuaJIT/src/lua51.lib" "-DLUA_INCLUDE_DIR=$PWD/engine/OpenXRay/Externals/LuaJIT/src"
       - name: Compile native toolkit
         run: cmake --build build/native --config ${{ matrix.config }} --target pod-spawn
       - uses: actions/upload-artifact@v4
