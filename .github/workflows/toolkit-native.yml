@@ -22,8 +22,10 @@ jobs:
           cd engine\OpenXRay\Externals\LuaJIT\src
           call msvcbuild.bat || exit /b 1
           if not exist lua51.lib exit /b 1
+      - name: Install native dependencies
+        run: vcpkg install sdl2:x64-windows openal-soft:x64-windows lzo:x64-windows libogg:x64-windows libvorbis:x64-windows libtheora:x64-windows libjpeg-turbo:x64-windows pthreads:x64-windows
       - name: Configure native toolkit
-        run: cmake -S toolkit -B build/native -A x64 -DPOD_LINK_OPENXRAY=ON -DXRAY_USE_LUAJIT=OFF -DCMAKE_INSTALL_DATAROOTDIR=share "-DLUA_LIBRARY=$PWD/engine/OpenXRay/Externals/LuaJIT/src/lua51.lib" "-DLUA_INCLUDE_DIR=$PWD/engine/OpenXRay/Externals/LuaJIT/src"
+        run: cmake -S toolkit -B build/native -A x64 -DPOD_LINK_OPENXRAY=ON -DXRAY_USE_LUAJIT=OFF -DCMAKE_INSTALL_DATAROOTDIR=share "-DCMAKE_TOOLCHAIN_FILE=$env:VCPKG_INSTALLATION_ROOT/scripts/buildsystems/vcpkg.cmake" -DVCPKG_TARGET_TRIPLET=x64-windows "-DLUA_LIBRARY=$PWD/engine/OpenXRay/Externals/LuaJIT/src/lua51.lib" "-DLUA_INCLUDE_DIR=$PWD/engine/OpenXRay/Externals/LuaJIT/src"
       - name: Compile native toolkit
         run: cmake --build build/native --config ${{ matrix.config }} --target pod-spawn
       - uses: actions/upload-artifact@v4
