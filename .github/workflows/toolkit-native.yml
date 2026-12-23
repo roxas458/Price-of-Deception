@@ -14,8 +14,16 @@ jobs:
       - uses: actions/checkout@v4
         with:
           submodules: recursive
+      - name: Build LuaJIT with MSVC
+        shell: cmd
+        run: |
+          for /f "usebackq tokens=*" %%i in (`"%ProgramFiles(x86)%\Microsoft Visual Studio\Installer\vswhere.exe" -latest -products * -requires Microsoft.VisualStudio.Component.VC.Tools.x86.x64 -property installationPath`) do set "VSROOT=%%i"
+          call "%VSROOT%\VC\Auxiliary\Build\vcvars64.bat" || exit /b 1
+          cd engine\OpenXRay\Externals\LuaJIT\src
+          call msvcbuild.bat || exit /b 1
+          if not exist lua51.lib exit /b 1
       - name: Configure native toolkit
-        run: cmake -S toolkit -B build/native -A x64 -DPOD_LINK_OPENXRAY=ON -DXRAY_USE_LUAJIT=OFF
+        run: cmake -S toolkit -B build/native -A x64 -DPOD_LINK_OPENXRAY=ON -DXRAY_USE_LUAJIT=OFF "-DLUA_LIBRARY=$PWD/engine/OpenXRay/Externals/LuaJIT/src/lua51.lib" "-DLUA_INCLUDE_DIR=$PWD/engine/OpenXRay/Externals/LuaJIT/src"
       - name: Compile native toolkit
         run: cmake --build build/native --config ${{ matrix.config }} --target pod-spawn
       - uses: actions/upload-artifact@v4
